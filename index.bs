@@ -584,7 +584,7 @@ which have:
 	* a <dfn attribute for=IntersectionObserverRegistration>previousIsIntersecting</dfn> property
 		holding a boolean.
 	* a <dfn attribute for=IntersectionObserverRegistration>lastUpdateTime</dfn> property
-		holding a {{DOMHighResTimeStamp}} value.
+		holding a {{DOMHighResTimeStamp}} value or null.
 	* a <dfn attribute for=IntersectionObserverRegistration>previousIsVisible</dfn> property
 		holding a boolean.
 
@@ -656,6 +656,7 @@ and an {{Element}} |target|, follow these steps:
 	with an {{IntersectionObserverRegistration/observer}} property set to |observer|,
 	a {{IntersectionObserverRegistration/previousThresholdIndex}} property set to <code>-1</code>,
 	a {{IntersectionObserverRegistration/previousIsIntersecting}} property set to false,
+	a {{IntersectionObserverRegistration/lastUpdateTime}} property set to null,
 	and a {{IntersectionObserverRegistration/previousIsVisible}} property set to false.
 3. Append |intersectionObserverRegistration|
 	to |target|'s internal {{[[RegisteredIntersectionObservers]]}} slot.
@@ -791,7 +792,8 @@ To <dfn export>run the update intersection observations steps</dfn> for a
 		1. Let |registration| be the {{IntersectionObserverRegistration}} record 
 				in |target|'s internal {{[[RegisteredIntersectionObservers]]}} slot
 				whose {{IntersectionObserverRegistration/observer}} property is equal to |observer|.
-		2. If <code>(|time| - |registration|.{{IntersectionObserverRegistration/lastUpdateTime}} < |observer|.{{IntersectionObserver/delay}})</code>, skip further processing for |target|.
+		2. If |registration|.{{IntersectionObserverRegistration/lastUpdateTime}} is not null and
+			<code>(|time| - |registration|.{{IntersectionObserverRegistration/lastUpdateTime}} < |observer|.{{IntersectionObserver/delay}})</code>, skip further processing for |target|.
 		3. Set |registration|.{{IntersectionObserverRegistration/lastUpdateTime}} to |time|.
 		4. Let:
 			- |thresholdIndex| be 0.
