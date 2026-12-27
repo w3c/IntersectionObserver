@@ -798,12 +798,15 @@ To <dfn export>run the update intersection observations steps</dfn> for a
 			- |isIntersecting| be false.
 			- |targetRect| be a {{DOMRectReadOnly}} with |x|, |y|, |width|, and |height| set to 0.
 			- |intersectionRect| be a {{DOMRectReadOnly}} with |x|, |y|, |width|, and |height| set to 0.
-		5. If the <a>intersection root</a> is not the <a>implicit root</a>,
-			and |target| is not in the same {{document}} as the <a>intersection root</a>,
-			skip to step 11.
-		6. If the <a>intersection root</a> is an {{Element}},
-			and |target| is not a descendant of the <a>intersection root</a>
-			in the <a>containing block chain</a>, skip to step 11.
+		5. Let |skipGeometry| be true if either of the following conditions holds, and false otherwise:
+			- The <a>intersection root</a> is not the <a>implicit root</a> and
+				|target| is not in the same {{document}} as the <a>intersection root</a>.
+			- The <a>intersection root</a> is an {{Element}} and |target| is not
+				a descendant of the <a>intersection root</a> in the <a>containing block chain</a>.
+		6. If |skipGeometry| is true:
+			1. Let |intersectionRatio| be 0 and |isVisible| be false.
+			2. Set |thresholdIndex| to the number of entries equal to 0 in |observer|.{{IntersectionObserver/thresholds}}.
+			3. Skip to the step that reads |previousThresholdIndex| from |registration|.
 		7. Set |targetRect| to the {{DOMRectReadOnly}} obtained by <a>getting the bounding box</a> for
 			|target|.
 		8. Let |intersectionRect| be the result of running the <a>compute the intersection</a>
