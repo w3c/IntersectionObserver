@@ -508,7 +508,7 @@ dictionary IntersectionObserverInit {
 <div dfn-type="dict-member" dfn-for="IntersectionObserverInit">
 	: <dfn>root</dfn>
 	::
-		The {{IntersectionObserver|root}} to use for intersection.
+		The [=IntersectionObserver/intersection root|root=] to use for intersection.
 		If not provided, use the <a>implicit root</a>.
 	: <dfn>rootMargin</dfn>
 	::
@@ -862,7 +862,7 @@ in the <a>HTML Event Loops Processing Model</a>.
 A {{document}} is said to have <dfn>pending initial IntersectionObserver targets</dfn>
 if there is at least one {{IntersectionObserver}} meeting these criteria:
 	<ol>
-		<li>The |observer|'s {{IntersectionObserver|root}} is in the |document|
+		<li>The |observer|'s [=IntersectionObserver/intersection root|root=] is in the |document|
 		   (for the <a>top-level browsing context</a>, this includes <a>implicit root observers</a>).
 		</li>
 		<li>The |observer| has at least one |target| in its {{[[ObservationTargets]]}} slot for which
