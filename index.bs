@@ -397,13 +397,13 @@ or failure:
 	set |tokens| to ["0px"].
 5. Replace each |token| in |tokens|:
 	* If |token| is an <a>absolute length</a> <a>dimension</a> token,
-		replace it with a an equivalent pixel length.
+		replace it with an equivalent pixel length.
 	* If |token| is a <<percentage>> token,
 		replace it with an equivalent percentage.
 	* Otherwise, return failure.
 6. If there is one element in |tokens|,
 	append three duplicates of that element to |tokens|.
-	Otherwise, if there are two elements are |tokens|,
+	Otherwise, if there are two elements in |tokens|,
 	append a duplicate of each element to |tokens|.
 	Otherwise, if there are three elements in |tokens|,
 	append a duplicate of the second element to |tokens|.
